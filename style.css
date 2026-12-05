@@ -1,0 +1,130 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f5f7;
+  color: #1b2a3a;
+  margin: 0;
+}
+
+header {
+  background-color: #1d3b5d;
+  color: #ffffff;
+  text-align: center;
+  padding: 24px;
+}
+
+header p {
+  color: #dae029;
+}
+
+nav {
+  background-color: #14304d;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 14px;
+}
+
+nav a:hover {
+  background-color: #dae029;
+  color: #1d3b5d;
+}
+
+section {
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+section img {
+  max-width: 100%;
+  height: auto;
+}
+
+h2 {
+  color: #1d3b5d;
+}
+
+a {
+  color: #1d3b5d;
+}
+
+a:hover {
+  color: #da352f;
+}
+
+.tombol {
+  display: inline-block;
+  background-color: #da352f;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 18px;
+}
+
+.tombol:hover {
+  background-color: #1d3b5d;
+  color: #ffffff;
+}
+
+footer {
+  background-color: #1d3b5d;
+  color: #ffffff;
+  text-align: center;
+  padding: 16px;
+}
+
+footer h2 {
+  color: #ffffff;
+}
+
+footer a {
+  color: #dae029;
+}
+
+footer a:hover {
+  color: #ffffff;
+}
+/* ===== Tambahan gambar ===== */
+header {
+  background-image: linear-gradient(rgba(29, 59, 93, 0.75), rgba(29, 59, 93, 0.75)), url("gambar1.jpeg");
+  background-size: cover;
+  background-position: center;
+  padding: 60px 24px;
+}
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.galeri figure {
+  margin: 0;
+}
+
+.galeri img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.galeri figcaption {
+  font-size: 13px;
+  text-align: center;
+  padding: 6px 0;
+}
+
+@media (max-width: 600px) {
+  .galeri {
+    grid-template-columns: 1fr;
+  }
+}
