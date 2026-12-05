@@ -48,9 +48,20 @@
   <section id="layanan">
     <h2>Layanan</h2>
     <div class="kartu-layanan">
-      <div><span>01</span><h3>Layanan Sirkulasi</h3><p>Peminjaman dan pengembalian koleksi</p></div>
-      <div><span>02</span><h3>Layanan Pengaduan</h3></div>
-      <div><span>03</span><h3>Katalog Online</h3><p>E-skripsi dan direktori e-journal</p></div>
+      <div><span>01</span><h3>Layanan Administrasi</h3></div>
+      <div>
+        <span>02</span><h3>Layanan Sirkulasi</h3>
+        <p>Peminjaman dan pengembalian koleksi</p>
+        <button type="button" class="tombol kecil" data-buka="modalSirkulasi">Buka Layanan</button>
+      </div>
+      <div><span>03</span><h3>Layanan Cadangan dan Referensi</h3></div>
+      <div><span>04</span><h3>Layanan Lokal Konten</h3></div>
+      <div><span>05</span><h3>Layanan Pengaduan</h3></div>
+      <div>
+        <span>06</span><h3>Katalog Online</h3>
+        <p>Telusuri koleksi perpustakaan</p>
+        <button type="button" class="tombol kecil" data-buka="modalKatalog">Buka Layanan</button>
+      </div>
     </div>
   </section>
 
@@ -95,7 +106,7 @@
       <label for="nama">Nama</label>
       <input type="text" id="nama" required>
 
-      <label for="nim">NIM (boleh data contoh)</label>
+      <label for="nim">NIM </label>
       <input type="text" id="nim" required>
 
       <label for="tanggal">Tanggal pinjam</label>
@@ -128,7 +139,47 @@
     <p>Telepon: +62 751 72725</p>
     <p>Mentari Dwi Putri Malta | 2026</p>
   </footer>
+  <!-- Jendela Layanan Sirkulasi -->
+  <div class="modal" id="modalSirkulasi" role="dialog" aria-modal="true" aria-labelledby="judulSirkulasi" hidden>
+    <div class="modal-isi">
+      <button type="button" class="modal-tutup" data-tutup aria-label="Tutup">&times;</button>
+      <h2 id="judulSirkulasi">Layanan Sirkulasi</h2>
+      <p>Layanan sirkulasi mencakup peminjaman dan pengembalian koleksi. Gunakan fitur di bawah untuk mengecek dan mengelola peminjamanmu.</p>
 
+      <h3>Cek Peminjaman Saya</h3>
+      <div class="alat-cari">
+        <input type="text" id="cekKata" placeholder="Masukkan nama atau NIM...">
+        <button type="button" class="tombol" id="cekTombol">Cek</button>
+      </div>
+      <div id="hasilCek" class="hasil-daftar"></div>
+
+      <div class="aksi-modal">
+        <button type="button" class="tombol" id="keFormPinjam">Pinjam Buku</button>
+        <button type="button" class="tombol-garis" id="keDaftarPinjam">Lihat Semua Peminjaman</button>
+      </div>
+      <p class="catatan">Data peminjaman disimpan di browser perangkat ini.</p>
+    </div>
+  </div>
+
+  <!-- Jendela Katalog Online -->
+  <div class="modal" id="modalKatalog" role="dialog" aria-modal="true" aria-labelledby="judulKatalog" hidden>
+    <div class="modal-isi">
+      <button type="button" class="modal-tutup" data-tutup aria-label="Tutup">&times;</button>
+      <h2 id="judulKatalog">Katalog Online</h2>
+      <p>Telusuri koleksi berdasarkan judul atau penulis, lalu pilih kategori untuk mempersempit hasil.</p>
+
+      <input type="text" id="katalogCari" class="penuh" placeholder="Ketik judul atau penulis...">
+      <div id="chipKategori" class="chip-bungkus"></div>
+
+      <p id="jumlahHasil" class="catatan"></p>
+      <div id="hasilKatalog" class="hasil-daftar"></div>
+
+      <div class="aksi-modal">
+        <a class="tombol" href="https://lib.unand.ac.id" target="_blank">Buka Katalog Resmi</a>
+      </div>
+      <p class="catatan">Data koleksi di sini adalah contoh untuk keperluan tugas.</p>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

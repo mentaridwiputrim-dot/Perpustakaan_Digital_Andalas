@@ -209,6 +209,7 @@ function segarkan() {
   tampilkanKoleksi();
   isiPilihanBuku();
   tampilkanDaftarPinjam();
+  segarkanModal();
 }
 
 // Kirim formulir peminjaman
@@ -252,5 +253,209 @@ document.getElementById("filterKategori").addEventListener("change", tampilkanKo
 // Tanggal hari ini sebagai nilai awal
 document.getElementById("tanggal").value = new Date().toISOString().slice(0, 10);
 
+/* ==========================================================
+   FITUR LAYANAN: SIRKULASI DAN KATALOG ONLINE
+   ========================================================== */
+
+let kategoriAktif = "Semua";
+
+function bukaModal(id) {
+  const modal = document.getElementById(id);
+  modal.hidden = false;
+  document.body.classList.add("modal-terbuka");
+  if (id === "modalKatalog") buatChipKategori();
+  segarkanModal();
+  modal.querySelector(".modal-tutup").focus();
+}
+
+function tutupModal(modal) {
+  modal.hidden = true;
+  document.body.classList.remove("modal-terbuka");
+}
+
+function tutupSemuaModal() {
+  document.querySelectorAll(".modal").forEach(tutupModal);
+}
+
+function segarkanModal() {
+  if (!document.getElementById("modalKatalog").hidden) tampilkanHasilKatalog();
+  if (!document.getElementById("modalSirkulasi").hidden) tampilkanCekPinjam();
+}
+
+// ----- Katalog Online -----
+function buatChipKategori() {
+  const wadah = document.getElementById("chipKategori");
+  wadah.innerHTML = "";
+  ["Semua"].concat(daftarKategori()).forEach(function (k) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip" + (k === kategoriAktif ? " aktif" : "");
+    chip.textContent = k;
+    chip.addEventListener("click", function () {
+      kategoriAktif = k;
+      buatChipKategori();
+      tampilkanHasilKatalog();
+    });
+    wadah.appendChild(chip);
+  });
+}
+
+function tampilkanHasilKatalog() {
+  const kata = document.getElementById("katalogCari").value.toLowerCase();
+  const wadah = document.getElementById("hasilKatalog");
+  wadah.innerHTML = "";
+
+  const hasil = koleksi.filter(function (b) {
+    const cocokKata = b.judul.toLowerCase().indexOf(kata) !== -1 ||
+                      b.penulis.toLowerCase().indexOf(kata) !== -1;
+    const cocokKategori = kategoriAktif === "Semua" || b.kategori === kategoriAktif;
+    return cocokKata && cocokKategori;
+  });
+
+  document.getElementById("jumlahHasil").textContent = hasil.length + " buku ditemukan";
+
+  hasil.forEach(function (b) {
+    const dipinjam = sedangDipinjam(b.id);
+    const baris = document.createElement("div");
+    baris.className = "baris-hasil";
+
+    const teks = document.createElement("div");
+    const judul = document.createElement("strong");
+    judul.textContent = b.judul;
+    const info = document.createElement("span");
+    info.textContent = b.penulis + " (" + b.tahun + ") | " + b.kategori;
+    teks.appendChild(judul);
+    teks.appendChild(info);
+
+    const kanan = document.createElement("div");
+    kanan.className = "kanan-hasil";
+    const status = document.createElement("span");
+    status.className = "badge " + (dipinjam ? "dipinjam" : "tersedia");
+    status.textContent = dipinjam ? "Dipinjam" : "Tersedia";
+    kanan.appendChild(status);
+
+    if (!dipinjam) {
+      const tombol = document.createElement("button");
+      tombol.type = "button";
+      tombol.className = "tombol kecil";
+      tombol.textContent = "Pinjam";
+      tombol.addEventListener("click", function () {
+        document.getElementById("pilihBuku").value = String(b.id);
+        tutupSemuaModal();
+        document.getElementById("peminjaman").scrollIntoView({ behavior: "smooth" });
+      });
+      kanan.appendChild(tombol);
+    }
+
+    baris.appendChild(teks);
+    baris.appendChild(kanan);
+    wadah.appendChild(baris);
+  });
+}
+
+// ----- Layanan Sirkulasi -----
+function tampilkanCekPinjam() {
+  const kata = document.getElementById("cekKata").value.trim().toLowerCase();
+  const wadah = document.getElementById("hasilCek");
+  wadah.innerHTML = "";
+
+  if (kata === "") {
+    const p = document.createElement("p");
+    p.className = "catatan";
+    p.textContent = "Masukkan nama atau NIM, lalu klik Cek.";
+    wadah.appendChild(p);
+    return;
+  }
+
+  const semua = ambilPinjaman();
+  const cocok = [];
+  semua.forEach(function (p, urutan) {
+    if (p.nama.toLowerCase().indexOf(kata) !== -1 || p.nim.toLowerCase() === kata) {
+      cocok.push({ data: p, urutan: urutan });
+    }
+  });
+
+  if (cocok.length === 0) {
+    const p = document.createElement("p");
+    p.textContent = "Tidak ada data peminjaman untuk \"" + document.getElementById("cekKata").value.trim() + "\".";
+    wadah.appendChild(p);
+    return;
+  }
+
+  cocok.forEach(function (item) {
+    const p = item.data;
+    const buku = cariBuku(p.idBuku);
+    const baris = document.createElement("div");
+    baris.className = "baris-hasil";
+
+    const teks = document.createElement("div");
+    const judul = document.createElement("strong");
+    judul.textContent = buku ? buku.judul : "-";
+    const info = document.createElement("span");
+    info.textContent = p.nama + " | Tanggal pinjam: " + p.tanggal;
+    teks.appendChild(judul);
+    teks.appendChild(info);
+
+    const kanan = document.createElement("div");
+    kanan.className = "kanan-hasil";
+    const status = document.createElement("span");
+    status.className = "badge " + (p.kembali ? "tersedia" : "dipinjam");
+    status.textContent = p.kembali ? "Dikembalikan" : "Dipinjam";
+    kanan.appendChild(status);
+
+    if (!p.kembali) {
+      const tombol = document.createElement("button");
+      tombol.type = "button";
+      tombol.className = "tombol kecil";
+      tombol.textContent = "Kembalikan";
+      tombol.addEventListener("click", function () {
+        const data = ambilPinjaman();
+        data[item.urutan].kembali = true;
+        simpanPinjaman(data);
+        segarkan();
+      });
+      kanan.appendChild(tombol);
+    }
+
+    baris.appendChild(teks);
+    baris.appendChild(kanan);
+    wadah.appendChild(baris);
+  });
+}
+
+// ----- Pasang semua kejadian -----
+document.querySelectorAll("[data-buka]").forEach(function (tombol) {
+  tombol.addEventListener("click", function () {
+    bukaModal(tombol.getAttribute("data-buka"));
+  });
+});
+
+document.querySelectorAll(".modal").forEach(function (modal) {
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal || e.target.hasAttribute("data-tutup")) tutupModal(modal);
+  });
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") tutupSemuaModal();
+});
+
+document.getElementById("katalogCari").addEventListener("input", tampilkanHasilKatalog);
+document.getElementById("cekTombol").addEventListener("click", tampilkanCekPinjam);
+document.getElementById("cekKata").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") tampilkanCekPinjam();
+});
+
+document.getElementById("keFormPinjam").addEventListener("click", function () {
+  tutupSemuaModal();
+  document.getElementById("peminjaman").scrollIntoView({ behavior: "smooth" });
+});
+
+document.getElementById("keDaftarPinjam").addEventListener("click", function () {
+  tutupSemuaModal();
+  document.getElementById("isiPinjam").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+// Jalankan saat halaman dibuka
 isiKategori();
 segarkan();
