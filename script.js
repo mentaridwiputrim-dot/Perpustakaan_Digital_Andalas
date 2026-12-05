@@ -1,10 +1,11 @@
 // Data koleksi contoh (silakan ganti dengan koleksi pilihanmu)
 const koleksi = [
-  { id: 1, judul: "The Five Laws of Library Science", penulis: "S. R. Ranganathan", kategori: "Ilmu Perpustakaan", tahun: 1931 },
-  { id: 2, judul: "Pengantar Ilmu Perpustakaan", penulis: "Sulistyo-Basuki", kategori: "Ilmu Perpustakaan", tahun: 1991 },
-  { id: 3, judul: "Negeri 5 Menara", penulis: "Ahmad Fuadi", kategori: "Novel", tahun: 2009 },
-  { id: 4, judul: "Atomic Habits", penulis: "James Clear", kategori: "Pengembangan Diri", tahun: 2018 },
-  { id: 5, judul: "Filosofi Teras", penulis: "Henry Manampiring", kategori: "Pengembangan Diri", tahun: 2018 }
+  { id: 1, judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Novel", tahun: 2005 },
+  { id: 2, judul: "Negeri 5 Menara", penulis: "Ahmad Fuadi", kategori: "Novel", tahun: 2009 },
+  { id: 3, judul: "Pulang", penulis: "Leila S. Chudori", kategori: "Novel", tahun: 2012 },
+  { id: 4, judul: "Laut Bercerita", penulis: "Leila S. Chudori", kategori: "Novel", tahun: 2017 },
+  { id: 5, judul: "Bumi Manusia", penulis: "Pramoedya Ananta Toer", kategori: "Sastra Klasik", tahun: 1980 },
+
 ];
 
 const KUNCI = "pinjamanUnand";
@@ -36,6 +37,21 @@ function cariBuku(id) {
   return koleksi.find(function (b) { return b.id === id; });
 }
 
+function daftarKategori() {
+  const daftar = [];
+  koleksi.forEach(function (b) {
+    if (daftar.indexOf(b.kategori) === -1) daftar.push(b.kategori);
+  });
+  return daftar;
+}
+
+// Dua huruf awal judul untuk sampul buku
+function ambilInisial(judul) {
+  const kata = judul.replace(/^(The|A)\s+/i, "").split(" ");
+  const awal = kata[0].charAt(0) + (kata[1] ? kata[1].charAt(0) : "");
+  return awal.toUpperCase();
+}
+
 // Statistik
 function tampilkanStatistik() {
   const dipinjam = koleksi.filter(function (b) { return sedangDipinjam(b.id); }).length;
@@ -47,11 +63,7 @@ function tampilkanStatistik() {
 // Isi pilihan kategori
 function isiKategori() {
   const pilihan = document.getElementById("filterKategori");
-  const daftar = [];
-  koleksi.forEach(function (b) {
-    if (daftar.indexOf(b.kategori) === -1) daftar.push(b.kategori);
-  });
-  daftar.forEach(function (k) {
+  daftarKategori().forEach(function (k) {
     const opt = document.createElement("option");
     opt.value = k;
     opt.textContent = k;
@@ -64,6 +76,7 @@ function tampilkanKoleksi() {
   const kata = document.getElementById("cari").value.toLowerCase();
   const kategori = document.getElementById("filterKategori").value;
   const wadah = document.getElementById("daftarBuku");
+  const semuaKategori = daftarKategori();
   wadah.innerHTML = "";
 
   const hasil = koleksi.filter(function (b) {
@@ -85,6 +98,10 @@ function tampilkanKoleksi() {
     const kartu = document.createElement("div");
     kartu.className = "kartu-buku";
 
+    const sampul = document.createElement("div");
+    sampul.className = "sampul warna" + (semuaKategori.indexOf(b.kategori) % 6);
+    sampul.textContent = ambilInisial(b.judul);
+
     const judul = document.createElement("h3");
     judul.textContent = b.judul;
 
@@ -92,7 +109,7 @@ function tampilkanKoleksi() {
     info.textContent = b.penulis + " (" + b.tahun + ")";
 
     const kat = document.createElement("p");
-    kat.textContent = "Kategori: " + b.kategori;
+    kat.textContent = b.kategori;
 
     const status = document.createElement("span");
     status.className = "badge " + (dipinjam ? "dipinjam" : "tersedia");
@@ -108,6 +125,7 @@ function tampilkanKoleksi() {
       document.getElementById("peminjaman").scrollIntoView({ behavior: "smooth" });
     });
 
+    kartu.appendChild(sampul);
     kartu.appendChild(judul);
     kartu.appendChild(info);
     kartu.appendChild(kat);
@@ -169,7 +187,7 @@ function tampilkanDaftarPinjam() {
     if (!p.kembali) {
       const tombol = document.createElement("button");
       tombol.type = "button";
-      tombol.className = "tombol";
+      tombol.className = "tombol kecil";
       tombol.textContent = "Kembalikan";
       tombol.addEventListener("click", function () {
         const semua = ambilPinjaman();

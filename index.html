@@ -11,6 +11,7 @@
   <header id="home">
     <h1>Perpustakaan Universitas Andalas</h1>
     <p>Pusat belajar, membaca, dan mencari referensi</p>
+    <a class="tombol" href="#opac">Telusuri Koleksi</a>
   </header>
 
   <nav>
@@ -23,8 +24,11 @@
   </nav>
 
   <section id="profil">
-      <section id="galeri">
-    <h2>Galeri Foto</h2>
+    <h2>Profil Perpustakaan</h2>
+    <p>Perpustakaan Universitas Andalas didirikan pada tahun 1966 di kompleks Fakultas Kedokteran. Perpustakaan yang sebelumnya tersebar kemudian digabung menjadi Perpustakaan Pusat, dan statusnya berkembang menjadi Unit Pelaksana Teknis pada tahun 1983.</p>
+    <p>Perpustakaan Pusat pindah ke Kampus Limau Manis pada tahun 1988 dan menempati gedung baru pada tahun 2002. Pada tahun 2015, perpustakaan ini meraih Akreditasi A dari Perpustakaan Nasional Republik Indonesia.</p>
+
+    <h3>Galeri Foto</h3>
     <div class="galeri">
       <figure>
         <img src="gambar1.jpeg" alt="Gedung Perpustakaan Universitas Andalas Padang">
@@ -43,31 +47,78 @@
 
   <section id="layanan">
     <h2>Layanan</h2>
-    <ul>
-      <li>Layanan administrasi</li>
-      <li>Layanan sirkulasi (peminjaman dan pengembalian)</li>
-      <li>Layanan cadangan dan referensi</li>
-      <li>Layanan lokal konten</li>
-      <li>Layanan pengaduan</li>
-      <li>Katalog online, e-skripsi, dan direktori e-journal</li>
-    </ul>
+    <div class="kartu-layanan">
+      <div><span>01</span><h3>Layanan Administrasi</h3></div>
+      <div><span>02</span><h3>Layanan Sirkulasi</h3><p>Peminjaman dan pengembalian koleksi</p></div>
+      <div><span>03</span><h3>Layanan Cadangan dan Referensi</h3></div>
+      <div><span>04</span><h3>Layanan Lokal Konten</h3></div>
+      <div><span>05</span><h3>Layanan Pengaduan</h3></div>
+      <div><span>06</span><h3>Katalog Online</h3><p>E-skripsi dan direktori e-journal</p></div>
+    </div>
   </section>
 
   <section id="opac">
-    <h2>OPAC</h2>
+    <h2>OPAC dan Koleksi</h2>
     <p>OPAC (Online Public Access Catalog) adalah katalog online untuk menelusuri koleksi perpustakaan berdasarkan judul, pengarang, atau subjek.</p>
-    <a class="tombol" href="https://lib.unand.ac.id" target="_blank">Kunjungi Situs Perpustakaan</a>
+    <p class="catatan">Data koleksi di bawah ini adalah contoh untuk keperluan tugas, bukan data asli Perpustakaan Universitas Andalas.</p>
+
+    <div class="statistik">
+      <div><strong id="statTotal">0</strong><span>Total koleksi</span></div>
+      <div><strong id="statTersedia">0</strong><span>Tersedia</span></div>
+      <div><strong id="statDipinjam">0</strong><span>Dipinjam</span></div>
+    </div>
+
+    <div class="alat-cari">
+      <input type="text" id="cari" placeholder="Cari judul atau penulis...">
+      <select id="filterKategori">
+        <option value="Semua">Semua kategori</option>
+      </select>
+    </div>
+
+    <div id="daftarBuku" class="grid-buku"></div>
+
+    <p><a class="tombol-garis" href="https://lib.unand.ac.id" target="_blank">Kunjungi Situs Resmi Perpustakaan</a></p>
   </section>
 
   <section id="peminjaman">
-    <h2>Peminjaman</h2>
+    <h2>Peminjaman Buku</h2>
     <ol>
       <li>Telusuri koleksi lewat katalog online, lalu catat nomor klasifikasi dan lokasi bukunya.</li>
       <li>Ambil buku yang diinginkan dari rak.</li>
       <li>Bawa buku ke meja sirkulasi dan tunjukkan kartu anggota.</li>
       <li>Petugas mencatat peminjaman, lalu kembalikan buku sebelum jatuh tempo.</li>
     </ol>
-    <p>Ketentuan jumlah buku dan lama peminjaman: [isi sesuai ketentuan resmi perpustakaan]</p>
+    <p>Ketentuan jumlah dan lama peminjaman mengikuti peraturan resmi Perpustakaan Universitas Andalas.</p>
+
+    <h3>Formulir Peminjaman Online (Contoh)</h3>
+    <form id="formPinjam">
+      <label for="pilihBuku">Pilih buku (yang tersedia)</label>
+      <select id="pilihBuku" required></select>
+
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" required>
+
+      <label for="nim">NIM (boleh data contoh)</label>
+      <input type="text" id="nim" required>
+
+      <label for="tanggal">Tanggal pinjam</label>
+      <input type="date" id="tanggal" required>
+
+      <button type="submit" class="tombol">Pinjam Buku</button>
+    </form>
+    <p id="pesan" class="pesan"></p>
+
+    <h3>Daftar Peminjaman</h3>
+    <div class="tabel-bungkus">
+      <table>
+        <thead>
+          <tr><th>Judul</th><th>Nama</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr>
+        </thead>
+        <tbody id="isiPinjam"></tbody>
+      </table>
+    </div>
+    <p class="catatan">Data peminjaman disimpan di browser perangkat ini.</p>
+    <button type="button" id="hapusSemua" class="tombol-abu">Hapus semua data peminjaman</button>
   </section>
 
   <footer id="kontak">
@@ -81,5 +132,6 @@
     <p>Mentari Dwi Putri Malta | 2026</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
