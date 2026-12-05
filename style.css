@@ -1,15 +1,17 @@
-/* ==========================================================
-  
+
 
 :root {
   --navy: #1d3b5d;
-  --navy-gelap: #14304d;
-  --kuning: #dae029;
-  --koral: #da352f;
-  --hijau: #2e7d4f;
-  --latar: #f2f5f7;
+  --navy-gelap: #11263f;
+  --navy-muda: #2f5f8f;
+  --emas: #c9a227;
+  --emas-terang: #e6c65a;
+  --emas-muda: #f7efcf;
+  --krem: #f6f3ea;
   --teks: #1b2a3a;
-  --garis: #d5dde5;
+  --garis: #e0dccd;
+  --hijau: #2e7d4f;
+  --merah: #b3322a;
 }
 
 html {
@@ -18,33 +20,52 @@ html {
 
 body {
   font-family: Arial, sans-serif;
-  background-color: var(--latar);
+  background-color: var(--krem);
+  background-image: radial-gradient(circle at top right, rgba(201, 162, 39, 0.10), transparent 40%),
+                    radial-gradient(circle at bottom left, rgba(29, 59, 93, 0.08), transparent 45%);
+  background-attachment: fixed;
   color: var(--teks);
   margin: 0;
   line-height: 1.6;
 }
 
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
 /* ===== Header dengan foto gedung ===== */
 header {
   background-color: var(--navy);
-  background-image: linear-gradient(rgba(20, 48, 77, 0.78), rgba(29, 59, 93, 0.78)), url("gambar1.jpeg");
+  background-image: linear-gradient(rgba(17, 38, 63, 0.82), rgba(29, 59, 93, 0.78)), url("gambar1.jpeg");
   background-size: cover;
   background-position: center;
   color: #ffffff;
   text-align: center;
-  padding: 70px 20px 60px;
-  border-bottom: 4px solid var(--kuning);
+  padding: 80px 20px 70px;
+  border-bottom: 5px solid var(--emas);
 }
 
 header h1 {
-  margin: 0 0 8px;
-  font-size: 34px;
+  margin: 0 0 10px;
+  font-size: 38px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+header h1::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 3px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--emas-terang), transparent);
 }
 
 header p {
-  margin: 0 0 22px;
-  color: var(--kuning);
+  margin: 0 0 24px;
+  color: var(--emas-terang);
   font-size: 18px;
+  font-style: italic;
 }
 
 /* ===== Menu (menempel di atas saat halaman digulir) ===== */
@@ -55,39 +76,54 @@ nav {
   background-color: var(--navy-gelap);
   text-align: center;
   padding: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  border-bottom: 2px solid var(--emas);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
 }
 
 nav a {
   display: inline-block;
   color: #ffffff;
   text-decoration: none;
-  padding: 8px 16px;
+  padding: 8px 18px;
   border-radius: 4px;
+  letter-spacing: 0.3px;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 nav a:hover {
-  background-color: var(--kuning);
-  color: var(--navy);
+  background-color: var(--emas);
+  color: var(--navy-gelap);
 }
 
 /* ===== Bagian isi ===== */
 section {
   background-color: #ffffff;
   max-width: 860px;
-  margin: 24px auto;
-  padding: 24px;
+  margin: 26px auto;
+  padding: 26px;
   border-radius: 10px;
   border: 1px solid var(--garis);
-  box-shadow: 0 2px 8px rgba(29, 59, 93, 0.08);
+  border-top: 5px solid var(--emas);
+  box-shadow: 0 4px 14px rgba(29, 59, 93, 0.10);
   scroll-margin-top: 60px;
 }
 
 h2 {
   color: var(--navy);
   margin-top: 0;
-  padding-bottom: 8px;
-  border-bottom: 3px solid var(--kuning);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--garis);
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 70px;
+  height: 3px;
+  background-color: var(--emas);
 }
 
 h3 {
@@ -99,31 +135,37 @@ a {
 }
 
 a:hover {
-  color: var(--koral);
+  color: var(--emas);
 }
 
 .catatan {
   font-size: 13px;
-  color: #5a6b7b;
+  color: #5f6b78;
+  background-color: var(--emas-muda);
+  border-left: 4px solid var(--emas);
+  padding: 8px 12px;
+  border-radius: 4px;
 }
 
 /* ===== Tombol ===== */
 .tombol {
   display: inline-block;
-  background-color: var(--koral);
-  color: #ffffff;
+  background-color: var(--emas);
+  color: var(--navy-gelap);
+  font-weight: bold;
   text-decoration: none;
   padding: 10px 20px;
   border-radius: 6px;
   border: none;
   font-size: 15px;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .tombol:hover {
   background-color: var(--navy);
-  color: #ffffff;
+  color: var(--emas-terang);
   transform: translateY(-2px);
 }
 
@@ -137,13 +179,15 @@ a:hover {
   border: 2px solid var(--navy);
   color: var(--navy);
   text-decoration: none;
+  font-weight: bold;
   padding: 8px 18px;
   border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .tombol-garis:hover {
   background-color: var(--navy);
-  color: #ffffff;
+  color: var(--emas-terang);
 }
 
 .tombol-abu {
@@ -156,7 +200,9 @@ a:hover {
 }
 
 button:disabled {
-  background-color: #b5bec7;
+  background-color: #c4cad1;
+  color: #6b7480;
+  box-shadow: none;
   cursor: not-allowed;
   transform: none;
 }
@@ -170,6 +216,11 @@ button:disabled {
 
 .galeri figure {
   margin: 0;
+  background-color: #ffffff;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(29, 59, 93, 0.10);
 }
 
 .galeri img {
@@ -177,13 +228,15 @@ button:disabled {
   height: 160px;
   object-fit: cover;
   display: block;
-  border-radius: 8px;
+  border-radius: 5px;
 }
 
 .galeri figcaption {
   font-size: 13px;
   text-align: center;
-  padding: 6px 0;
+  padding: 8px 0 4px;
+  color: var(--navy);
+  font-weight: bold;
 }
 
 /* ===== Kartu layanan ===== */
@@ -194,26 +247,34 @@ button:disabled {
 }
 
 .kartu-layanan div {
-  background-color: var(--latar);
-  border-left: 5px solid var(--kuning);
-  border-radius: 6px;
-  padding: 14px;
+  background: linear-gradient(160deg, #ffffff, var(--emas-muda));
+  border: 1px solid var(--garis);
+  border-bottom: 4px solid var(--emas);
+  border-radius: 8px;
+  padding: 16px;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .kartu-layanan div:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 10px rgba(29, 59, 93, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(29, 59, 93, 0.18);
 }
 
 .kartu-layanan span {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: var(--navy);
+  color: var(--emas-terang);
   font-size: 13px;
   font-weight: bold;
-  color: var(--koral);
 }
 
 .kartu-layanan h3 {
-  margin: 4px 0;
+  margin: 10px 0 4px;
   font-size: 16px;
 }
 
@@ -231,17 +292,19 @@ button:disabled {
 
 .statistik div {
   flex: 1;
-  background-color: var(--navy);
+  background: linear-gradient(160deg, var(--navy), var(--navy-gelap));
   color: #ffffff;
-  padding: 12px;
+  padding: 14px;
   text-align: center;
   border-radius: 8px;
+  border-bottom: 4px solid var(--emas);
 }
 
 .statistik strong {
   display: block;
-  font-size: 26px;
-  color: var(--kuning);
+  font-size: 28px;
+  font-family: Georgia, serif;
+  color: var(--emas-terang);
 }
 
 .statistik span {
@@ -260,14 +323,15 @@ button:disabled {
 
 input, select {
   padding: 10px;
-  border: 1px solid #9fb0c1;
+  border: 1px solid #b9b49c;
   border-radius: 6px;
   font-size: 15px;
   box-sizing: border-box;
+  background-color: #fffdf7;
 }
 
 input:focus, select:focus {
-  outline: 2px solid var(--kuning);
+  outline: 2px solid var(--emas);
   border-color: var(--navy);
 }
 
@@ -287,12 +351,13 @@ input:focus, select:focus {
 }
 
 .kartu-buku:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 14px rgba(29, 59, 93, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(29, 59, 93, 0.18);
+  border-color: var(--emas);
 }
 
 .kartu-buku h3 {
-  margin: 8px 0 4px;
+  margin: 10px 0 4px;
   font-size: 16px;
 }
 
@@ -305,19 +370,22 @@ input:focus, select:focus {
   height: 90px;
   border-radius: 6px;
   color: #ffffff;
-  font-size: 30px;
+  font-family: Georgia, serif;
+  font-size: 32px;
   font-weight: bold;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-bottom: 3px solid var(--emas);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .warna0 { background: linear-gradient(135deg, #1d3b5d, #2f5f8f); }
-.warna1 { background: linear-gradient(135deg, #2e7d4f, #52a375); }
-.warna2 { background: linear-gradient(135deg, #da352f, #e8736e); }
-.warna3 { background: linear-gradient(135deg, #8a6d00, #c9a227); }
-.warna4 { background: linear-gradient(135deg, #5b4b8a, #8a79b8); }
-.warna5 { background: linear-gradient(135deg, #14304d, #4a6785); }
+.warna1 { background: linear-gradient(135deg, #1f6b4a, #4f9a76); }
+.warna2 { background: linear-gradient(135deg, #7a2a35, #b0525d); }
+.warna3 { background: linear-gradient(135deg, #7a5c10, #c9a227); }
+.warna4 { background: linear-gradient(135deg, #4a3f7a, #7d70b0); }
+.warna5 { background: linear-gradient(135deg, #11263f, #4a6785); }
 
 .badge {
   display: inline-block;
@@ -329,7 +397,7 @@ input:focus, select:focus {
 }
 
 .tersedia { background-color: var(--hijau); }
-.dipinjam { background-color: var(--koral); }
+.dipinjam { background-color: var(--merah); }
 
 /* ===== Formulir dan tabel peminjaman ===== */
 #formPinjam label {
@@ -337,6 +405,7 @@ input:focus, select:focus {
   margin: 12px 0 4px;
   font-size: 14px;
   font-weight: bold;
+  color: var(--navy);
 }
 
 #formPinjam input,
@@ -365,27 +434,37 @@ table {
 
 th, td {
   border: 1px solid var(--garis);
-  padding: 8px;
+  padding: 9px;
   text-align: left;
 }
 
 th {
   background-color: var(--navy);
-  color: #ffffff;
+  color: var(--emas-terang);
+}
+
+tbody tr:nth-child(even) {
+  background-color: #faf7ee;
 }
 
 /* ===== Footer ===== */
 footer {
-  background-color: var(--navy);
+  background: linear-gradient(160deg, var(--navy), var(--navy-gelap));
   color: #ffffff;
   text-align: center;
-  padding: 24px 16px;
-  border-top: 4px solid var(--kuning);
+  padding: 28px 16px;
+  border-top: 5px solid var(--emas);
+  margin-top: 30px;
 }
 
 footer h2 {
-  color: #ffffff;
+  color: var(--emas-terang);
   border-bottom: none;
+}
+
+footer h2::after {
+  left: 50%;
+  margin-left: -35px;
 }
 
 footer p {
@@ -393,7 +472,7 @@ footer p {
 }
 
 footer a {
-  color: var(--kuning);
+  color: var(--emas-terang);
 }
 
 footer a:hover {
@@ -412,8 +491,12 @@ footer a:hover {
     flex-direction: column;
   }
 
+  header {
+    padding: 50px 16px 44px;
+  }
+
   header h1 {
-    font-size: 26px;
+    font-size: 27px;
   }
 
   section {
